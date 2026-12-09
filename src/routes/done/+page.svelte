@@ -15,12 +15,19 @@
 	}
 </script>
 
-<button onclick={logout}>Log out</button>
-
-<h1>Done todos</h1>
-{#each data.todos as todo}
-	<div>
-		<a href="/todo/{todo.id}"><s>{todo.text}</s></a>
+<main>
+	<div class="top-bar">
+		<h1>Done todos</h1>
+		<button class="logout" onclick={logout}>
+			<img src="/logout-icon.jpg" alt="Log out" />
+		</button>
 	</div>
-{/each}
-<a href="/todos">Back to todo list page</a>
+
+	{#each data.todos as todo}
+		<div class="todo-item done-item">
+			<a href="/todo/{todo.id}">{todo.text}</a>
+		</div>
+	{/each}
+
+	<p><a class="mid-button" href="/todos">Back to my todo</a></p>
+</main>

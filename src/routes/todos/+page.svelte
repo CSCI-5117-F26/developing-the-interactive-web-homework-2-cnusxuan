@@ -14,22 +14,28 @@
 	}
 </script>
 
-<button onclick={logout}>Log out</button>
+<main>
+	<div class="top-bar">
+		<h1>My todo list</h1>
+		<button class="logout" onclick={logout}>
+			<img src="/logout-icon.jpg" alt="Log out" />
+		</button>
+	</div>
 
-<h1>My todo list</h1>
+	<form class="add-form" method="POST" action="?/create">
+		<input name="text" required />
+		<button>Add</button>
+	</form>
 
-<form method="POST" action="?/create">
-	<input name="text" required />
-	<button>Add</button>
-</form>
+	{#each data.todos as todo}
+		<div class="todo-item">
+			<form method="POST" action="?/done">
+				<input type="hidden" name="id" value={todo.id} />
+				<button>Done</button>
+			</form>
+			<a href="/todo/{todo.id}">{todo.text}</a>
+		</div>
+	{/each}
 
-{#each data.todos as todo}
-    <div>
-		<form method="POST" action="?/done">
-			<input type="hidden" name="id" value={todo.id} />
-			<button>Done</button>
-		</form>
-		<a href="/todo/{todo.id}">{todo.text}</a>
-    </div>
-{/each}
-<a href="/done">View the done todos</a>
+	<p><a class=mid-button href="/done">View the done todos</a></p>
+</main>
